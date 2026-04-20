@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+
+html, body {
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* blocos multi-linha do Excel: preserva quebras */
+.preserve-lines {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* área de tab bar iOS */
+.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 72px); }
+
+/* foco acessível */
+:focus-visible { outline: 2px solid rgb(99 102 241); outline-offset: 2px; border-radius: 6px; }
+
+/* scroll suave em listas longas */
+.scroll-smooth-ios { -webkit-overflow-scrolling: touch; }
